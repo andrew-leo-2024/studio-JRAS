@@ -6,6 +6,7 @@ import {
   Library,
   Puzzle,
   FileText,
+  WandSparkles,
 } from 'lucide-react'
 import { AgentSystem, Primitive, Composite } from '@/lib/types'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
