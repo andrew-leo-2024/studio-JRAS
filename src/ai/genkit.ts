@@ -7,5 +7,5 @@ export const ai = genkit({
       apiVersion: 'v1beta',
     }),
   ],
-  model: process.env.GENKIT_MODEL || 'gemini-1.5-flash',
+  model: 'gemini-1.5-flash',
 });
