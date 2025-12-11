@@ -74,7 +74,6 @@ export function JrasBuilder() {
                 </h1>
               </div>
             </header>
-
             <div className="flex-1 overflow-auto">
               <AgentSystemView
                 system={agentSystem}
@@ -85,7 +84,6 @@ export function JrasBuilder() {
             </div>
           </div>
         </SidebarInset>
-
         <Sidebar
           side="right"
           collapsible="none"

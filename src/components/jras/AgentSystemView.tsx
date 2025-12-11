@@ -72,9 +72,9 @@ graph TD
   ${compositeToRole}
   ${relations}
 
-  classDef role fill:hsl(var(--primary)),stroke:hsl(var(--primary-foreground)),stroke-width:2px,color:hsl(var(--primary-foreground)),font-weight:bold
-  classDef composite fill:hsl(var(--secondary)),stroke:hsl(var(--primary)),stroke-width:1px,color:hsl(var(--secondary-foreground))
-  classDef primitive fill:hsl(var(--card)),stroke:hsl(var(--border)),stroke-width:1px,color:hsl(var(--card-foreground))
+  classDef role fill:#673ab7,stroke:#fff,stroke-width:2px,color:#fff,font-weight:bold
+  classDef composite fill:#D1C4E9,stroke:#673ab7,stroke-width:1px,color:#260f52
+  classDef primitive fill:#f0f4f8,stroke:#90a4ae,stroke-width:1px,color:#37474f
 
   class R role;
 `
