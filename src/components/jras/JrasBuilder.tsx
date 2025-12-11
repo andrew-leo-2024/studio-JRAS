@@ -50,10 +50,10 @@ export function JrasBuilder() {
   }
 
   return (
-    <SidebarProvider>
+    <SidebarProvider defaultOpen={true}>
       <Sidebar
         collapsible="icon"
-        className="border-r border-border/20 bg-card"
+        className="border-r border-sidebar-border bg-sidebar"
       >
         <SidebarHeader>
           <JrasSidelogo />
@@ -64,7 +64,7 @@ export function JrasBuilder() {
       </Sidebar>
 
       <SidebarInset>
-        <header className="flex h-12 items-center border-b bg-background/50 px-4 backdrop-blur-sm md:h-14 md:px-6">
+        <header className="flex h-14 items-center border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
           <div className="flex items-center gap-2">
             <SidebarTrigger className="md:hidden" />
             <h1 className="font-headline text-lg font-semibold tracking-tight text-foreground md:text-xl">
@@ -84,7 +84,7 @@ export function JrasBuilder() {
       <Sidebar
         side="right"
         collapsible="icon"
-        className="w-[20rem] border-l border-border/20 bg-card group-data-[state=collapsed]:w-0 lg:w-[24rem] xl:w-[28rem]"
+        className="w-[24rem] border-l border-border/20 bg-background group-data-[state=collapsed]:w-0 lg:w-[26rem] xl:w-[30rem]"
       >
         <AgentDetailView agent={selectedAgent} />
       </Sidebar>

@@ -20,8 +20,8 @@ interface SidebarControlsProps {
 export const JrasSidelogo = () => {
   const { state } = useSidebar()
   return (
-    <div className="flex items-center gap-2 p-2">
-      <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+    <div className="flex items-center gap-3 p-2">
+      <div className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
         <Workflow className="size-5" />
       </div>
       <span
@@ -63,24 +63,19 @@ export function SidebarControls({
 
   return (
     <div className="p-2">
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} className="space-y-4">
         <SidebarGroup>
           <SidebarGroupLabel className="font-headline">
-            1. Define Job Role
+            Define Job Role
           </SidebarGroupLabel>
-          <SidebarGroupContent className="space-y-4">
-            <div>
-              <Label htmlFor="job-role" className="sr-only">
-                Job Role
-              </Label>
-              <Input
-                id="job-role"
-                placeholder="e.g., AI Governance Architect"
-                value={jobRole}
-                onChange={(e) => setJobRole(e.target.value)}
-                disabled={isLoading}
-              />
-            </div>
+          <SidebarGroupContent className="space-y-3">
+            <Input
+              id="job-role"
+              placeholder="e.g., AI Governance Architect"
+              value={jobRole}
+              onChange={(e) => setJobRole(e.target.value)}
+              disabled={isLoading}
+            />
             <Button
               type="submit"
               className="w-full"
