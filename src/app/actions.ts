@@ -57,6 +57,9 @@ export async function generateAgentSystem(jobRole: string): Promise<AgentSystem>
     };
   } catch (error) {
     console.error('Error generating agent system:', error);
+    if (error instanceof Error) {
+      throw error;
+    }
     throw new Error('Failed to generate agent system. Please check the server logs and try again.');
   }
 }
