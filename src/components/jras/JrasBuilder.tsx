@@ -32,13 +32,14 @@ export function JrasBuilder() {
       const system = await generateAgentSystem(jobRole)
       setAgentSystem(system)
     } catch (error) {
+      console.error(error)
       toast({
         variant: 'destructive',
         title: 'Generation Failed',
         description:
           error instanceof Error
             ? error.message
-            : 'An unknown error occurred.',
+            : 'An unknown error occurred. Please check the server logs.',
       })
     } finally {
       setIsLoading(false)
@@ -63,7 +64,11 @@ export function JrasBuilder() {
         </SidebarContent>
       </Sidebar>
 
-      <SidebarProvider defaultOpen={!!selectedAgent}>
+      <SidebarProvider defaultOpen={!!selectedAgent} onOpenChange={(open) => {
+        if (!open) {
+          setSelectedAgent(null);
+        }
+      }}>
         <SidebarInset>
           <div className="flex h-svh flex-col">
             <header className="flex h-14 shrink-0 items-center border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
