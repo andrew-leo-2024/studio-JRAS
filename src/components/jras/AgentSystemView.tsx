@@ -72,11 +72,11 @@ graph TD
   ${compositeToRole}
   ${relations}
 
-  classDef role fill:hsl(var(--primary)),stroke:#fff,stroke-width:2px,color:hsl(var(--primary-foreground)),font-weight:bold
+  classDef role fill:hsl(var(--primary)),stroke:hsl(var(--primary-foreground)),stroke-width:2px,color:hsl(var(--primary-foreground)),font-weight:bold
   classDef composite fill:hsl(var(--secondary)),stroke:hsl(var(--primary)),stroke-width:1px,color:hsl(var(--secondary-foreground))
   classDef primitive fill:hsl(var(--card)),stroke:hsl(var(--border)),stroke-width:1px,color:hsl(var(--card-foreground))
 
-  class R role
+  class R role;
 `
 }
 
@@ -88,7 +88,7 @@ export function AgentSystemView({
 }: AgentSystemViewProps) {
   if (isLoading) {
     return (
-      <main className="flex-1 p-4 md:p-6">
+      <main className="p-4 md:p-6">
         <div className="grid gap-6">
           <Skeleton className="h-[200px] w-full" />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
@@ -102,7 +102,7 @@ export function AgentSystemView({
 
   if (!system) {
     return (
-      <main className="flex flex-1 items-center justify-center p-4 text-center md:p-6">
+      <main className="flex h-full flex-1 items-center justify-center p-4 text-center md:p-6">
         <div className="max-w-md">
           <WandSparkles className="mx-auto h-16 w-16 text-muted-foreground" />
           <h2 className="mt-4 font-headline text-2xl font-semibold">
@@ -120,7 +120,7 @@ export function AgentSystemView({
   const mermaidChart = generateMermaidChart(system)
 
   return (
-    <main className="flex-1 p-4 md:p-6">
+    <main className="p-4 md:p-6">
       <Tabs defaultValue="summary" className="w-full">
         <TabsList className="mb-4">
           <TabsTrigger value="summary">
@@ -156,7 +156,7 @@ export function AgentSystemView({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ScrollArea className="h-[60vh]">
+              <ScrollArea className="h-[calc(100vh-250px)]">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {system.primitives.map((p) => (
                     <AgentCard
@@ -180,7 +180,7 @@ export function AgentSystemView({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <ScrollArea className="h-[60vh]">
+              <ScrollArea className="h-[calc(100vh-250px)]">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {system.composites.map((c) => (
                     <AgentCard
@@ -205,7 +205,7 @@ export function AgentSystemView({
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="flex items-center justify-center rounded-lg border bg-card p-4">
+              <div className="flex min-h-[50vh] items-center justify-center rounded-lg border bg-card p-4">
                 {mermaidChart && <Mermaid chart={mermaidChart} />}
               </div>
             </CardContent>

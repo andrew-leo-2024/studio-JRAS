@@ -64,27 +64,31 @@ export function JrasBuilder() {
       </Sidebar>
 
       <SidebarInset>
-        <header className="flex h-14 items-center border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
-          <div className="flex items-center gap-2">
-            <SidebarTrigger className="md:hidden" />
-            <h1 className="font-headline text-lg font-semibold tracking-tight text-foreground md:text-xl">
-              JRAS Architect
-            </h1>
-          </div>
-        </header>
+        <div className="flex h-svh flex-col">
+          <header className="flex h-14 shrink-0 items-center border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
+            <div className="flex items-center gap-2">
+              <SidebarTrigger className="md:hidden" />
+              <h1 className="font-headline text-lg font-semibold tracking-tight text-foreground md:text-xl">
+                JRAS Architect
+              </h1>
+            </div>
+          </header>
 
-        <AgentSystemView
-          system={agentSystem}
-          isLoading={isLoading}
-          onSelectAgent={handleSelectAgent}
-          selectedAgent={selectedAgent}
-        />
+          <div className="flex-1 overflow-auto">
+            <AgentSystemView
+              system={agentSystem}
+              isLoading={isLoading}
+              onSelectAgent={handleSelectAgent}
+              selectedAgent={selectedAgent}
+            />
+          </div>
+        </div>
       </SidebarInset>
 
       <Sidebar
         side="right"
         collapsible="icon"
-        className="w-[24rem] border-l border-border/20 bg-background group-data-[state=collapsed]:w-0 lg:w-[26rem] xl:w-[30rem]"
+        className="w-0 border-l border-border/20 bg-background group-data-[state=expanded]:w-[24rem] lg:group-data-[state=expanded]:w-[26rem] xl:group-data-[state=expanded]:w-[30rem]"
       >
         <AgentDetailView agent={selectedAgent} />
       </Sidebar>
