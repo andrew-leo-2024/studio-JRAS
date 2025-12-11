@@ -63,35 +63,37 @@ export function JrasBuilder() {
         </SidebarContent>
       </Sidebar>
 
-      <SidebarInset>
-        <div className="flex h-svh flex-col">
-          <header className="flex h-14 shrink-0 items-center border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
-            <div className="flex items-center gap-2">
-              <SidebarTrigger className="md:hidden" />
-              <h1 className="font-headline text-lg font-semibold tracking-tight text-foreground md:text-xl">
-                JRAS Architect
-              </h1>
+      <SidebarProvider defaultOpen={!!selectedAgent}>
+        <SidebarInset>
+          <div className="flex h-svh flex-col">
+            <header className="flex h-14 shrink-0 items-center border-b bg-background/80 px-4 backdrop-blur-sm md:px-6">
+              <div className="flex items-center gap-2">
+                <SidebarTrigger className="md:hidden" />
+                <h1 className="font-headline text-lg font-semibold tracking-tight text-foreground md:text-xl">
+                  JRAS Architect
+                </h1>
+              </div>
+            </header>
+
+            <div className="flex-1 overflow-auto">
+              <AgentSystemView
+                system={agentSystem}
+                isLoading={isLoading}
+                onSelectAgent={handleSelectAgent}
+                selectedAgent={selectedAgent}
+              />
             </div>
-          </header>
-
-          <div className="flex-1 overflow-auto">
-            <AgentSystemView
-              system={agentSystem}
-              isLoading={isLoading}
-              onSelectAgent={handleSelectAgent}
-              selectedAgent={selectedAgent}
-            />
           </div>
-        </div>
-      </SidebarInset>
+        </SidebarInset>
 
-      <Sidebar
-        side="right"
-        collapsible="icon"
-        className="w-0 border-l border-border/20 bg-background group-data-[state=expanded]:w-[24rem] lg:group-data-[state=expanded]:w-[26rem] xl:group-data-[state=expanded]:w-[30rem]"
-      >
-        <AgentDetailView agent={selectedAgent} />
-      </Sidebar>
+        <Sidebar
+          side="right"
+          collapsible="none"
+          className="w-0 border-l border-border/20 bg-background peer-data-[state=expanded]:w-[24rem] lg:peer-data-[state=expanded]:w-[26rem] xl:peer-data-[state=expanded]:w-[30rem]"
+        >
+          <AgentDetailView agent={selectedAgent} />
+        </Sidebar>
+      </SidebarProvider>
     </SidebarProvider>
   )
 }
