@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/suggest-primitive-agents.ts';
+import '@/ai/flows/design-composite-agents.ts';
+import '@/ai/flows/generate-role-summary.ts';

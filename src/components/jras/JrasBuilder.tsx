@@ -1,0 +1,93 @@
+'use client'
+
+import { useState } from 'react'
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarContent,
+  SidebarInset,
+  SidebarTrigger,
+} from '@/components/ui/sidebar'
+import { AgentSystemView } from '@/components/jras/AgentSystemView'
+import { AgentDetailView } from '@/components/jras/AgentDetailView'
+import { JrasSidelogo, SidebarControls } from '@/components/jras/SidebarControls'
+import type { AgentSystem, Primitive, Composite } from '@/lib/types'
+import { useToast } from '@/hooks/use-toast'
+import { generateAgentSystem } from '@/app/actions'
+
+export function JrasBuilder() {
+  const [agentSystem, setAgentSystem] = useState<AgentSystem | null>(null)
+  const [selectedAgent, setSelectedAgent] = useState<
+    Primitive | Composite | null
+  >(null)
+  const [isLoading, setIsLoading] = useState(false)
+  const { toast } = useToast()
+
+  const handleGenerate = async (jobRole: string) => {
+    setIsLoading(true)
+    setAgentSystem(null)
+    setSelectedAgent(null)
+    try {
+      const system = await generateAgentSystem(jobRole)
+      setAgentSystem(system)
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Generation Failed',
+        description:
+          error instanceof Error
+            ? error.message
+            : 'An unknown error occurred.',
+      })
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const handleSelectAgent = (agent: Primitive | Composite) => {
+    setSelectedAgent(agent)
+  }
+
+  return (
+    <SidebarProvider>
+      <Sidebar
+        collapsible="icon"
+        className="border-r border-border/20 bg-card"
+      >
+        <SidebarHeader>
+          <JrasSidelogo />
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarControls onGenerate={handleGenerate} isLoading={isLoading} />
+        </SidebarContent>
+      </Sidebar>
+
+      <SidebarInset>
+        <header className="flex h-12 items-center border-b bg-background/50 px-4 backdrop-blur-sm md:h-14 md:px-6">
+          <div className="flex items-center gap-2">
+            <SidebarTrigger className="md:hidden" />
+            <h1 className="font-headline text-lg font-semibold tracking-tight text-foreground md:text-xl">
+              JRAS Architect
+            </h1>
+          </div>
+        </header>
+
+        <AgentSystemView
+          system={agentSystem}
+          isLoading={isLoading}
+          onSelectAgent={handleSelectAgent}
+          selectedAgent={selectedAgent}
+        />
+      </SidebarInset>
+
+      <Sidebar
+        side="right"
+        collapsible="icon"
+        className="w-[20rem] border-l border-border/20 bg-card group-data-[state=collapsed]:w-0 lg:w-[24rem] xl:w-[28rem]"
+      >
+        <AgentDetailView agent={selectedAgent} />
+      </Sidebar>
+    </SidebarProvider>
+  )
+}

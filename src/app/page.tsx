@@ -1,3 +1,5 @@
+import { JrasBuilder } from '@/components/jras/JrasBuilder'
+
 export default function Home() {
-  return <></>;
+  return <JrasBuilder />
 }
