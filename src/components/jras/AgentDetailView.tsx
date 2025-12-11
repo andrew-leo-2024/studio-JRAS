@@ -1,3 +1,4 @@
+
 'use client'
 
 import type { Primitive, Composite } from '@/lib/types'
@@ -6,6 +7,7 @@ import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupLabel,
+  SidebarGroupContent,
 } from '@/components/ui/sidebar'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Badge } from '@/components/ui/badge'
