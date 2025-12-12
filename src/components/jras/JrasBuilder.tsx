@@ -30,7 +30,6 @@ export function JrasBuilder() {
     setSelectedAgent(null)
     try {
       const system = await generateAgentSystem(jobRole)
-      console.log('Successfully generated Agent System:', system)
       setAgentSystem(system)
     } catch (error) {
       console.error(error)
